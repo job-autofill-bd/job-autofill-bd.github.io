@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Job Autofiller (UJA) — TeleTalk, Bangladesh Bank &amp; Job Form Autofill Software for Windows</title>
+  <meta name="description" content="Universal Job Autofiller (UJA) automates TeleTalk (*.teletalk.com.bd), Bangladesh Bank (erecruitment.bb.org.bd), Private Bank, BDJobs, Google Forms &amp; offline PDF job applications on Windows with AES-256-GCM local encryption." />
+  <meta name="keywords" content="universal job autofiller, teletalk job autofill software, bd govt job form fill up software, bangladesh bank erecruitment form autofill, teletalk applicant copy pdf to profile, bdjobs auto apply desktop windows, offline pdf job form filler bangla, govt job age limit calculator bangladesh, টেলিটক ফরম ফিলাপ সফটওয়্যার, সরকারি চাকরির আবেদন অটো ফিল, বাংলাদেশ ব্যাংক চাকরির ফরম পূরণ" />
+  <meta name="author" content="Himadri Biswas" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://job-autofill-bd.github.io/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Universal Job Autofiller — TeleTalk, Bangladesh Bank &amp; Job Form Autofill Tool" />
+  <meta property="og:description" content="Import CV/Applicant Copy PDFs, check circular age eligibility, and auto-fill TeleTalk, Bangladesh Bank, Private Bank, BDJobs &amp; offline PDF forms securely on Windows." />
+  <meta property="og:url" content="https://job-autofill-bd.github.io/" />
+  <meta property="og:image" content="https://job-autofill-bd.github.io/assets/og-banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Universal Job Autofiller — Smart Job Application Autofill for Windows" />
+  <meta name="twitter:description" content="Auto-fill TeleTalk, Bangladesh Bank, Private Bank, BDJobs, Google Forms &amp; PDF applications locally with zero-PII privacy." />
+  <meta name="twitter:image" content="https://job-autofill-bd.github.io/assets/og-banner.png" />
+
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data (JSON-LD) for Google Search Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Universal Job Autofiller",
+        "alternateName": "UJA",
+        "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+        "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "1.0.0",
+        "url": "https://job-autofill-bd.github.io/",
+        "description": "Offline-first desktop software for Windows that parses TeleTalk Applicant Copy & CV PDFs, verifies job circular age/degree eligibility, and autofills TeleTalk, Bangladesh Bank, Private Bank, BDJobs, Google Forms, and AcroForm/Flat PDFs with strict Stop-Before-Submit safety.",
+        "author": {
+          "@type": "Person",
+          "name": "Himadri Biswas",
+          "url": "https://himadri-portfolio.github.io"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Auto-Fill TeleTalk, Bangladesh Bank & Job Application Forms",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Create or Import PDF Profile",
+            "text": "Drop a previous TeleTalk Applicant Copy PDF or standard CV/Resume PDF to extract personal, address, education, and experience records locally."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Check Circular Eligibility",
+            "text": "Use Check Circular to verify exact cutoff age (years/months/days), deadline, fee, and degree eligibility before applying."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Open Portal or Launch Chrome CDP",
+            "text": "Choose TeleTalk Only or Universal Job Portal mode, launch Playwright Chromium or Chrome CDP, and navigate to the application form."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Preview, Fill & Manually Submit",
+            "text": "Review field mappings in Mapping Preview, execute autofill, manually upload Photo/Signature and solve CAPTCHA, then verify and click Submit."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which portals does Universal Job Autofiller support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It supports all *.teletalk.com.bd portals (BPSC, NTRCA, DPE, Ministries), Bangladesh Bank (erecruitment.bb.org.bd), Private Banks (DBBL, IBBL, Pubali Bank, BRAC Taleo), BDJobs, Google Forms, Workday/Greenhouse ATS, and offline AcroForm/Flat PDF forms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it automatically upload photos, signatures, or submit applications?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. By design, Photo, Signature, CAPTCHA, and Final Submit remain strictly manual user actions so applicants maintain full control and accuracy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my personal NID and profile data stored safely?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All profile data, backups, and saved form drafts are encrypted locally with AES-256-GCM using Windows Credential Manager key protection. No personal data is shared with third-party servers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Universal Job Autofiller Home">
+        <img src="assets/logo.png" alt="Universal Job Autofiller Logo" width="38" height="38" />
+        <span>Universal Job Autofiller</span>
+        <span class="brand-tag">v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#portals">Supported Portals</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#safety">Safety</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-icon" id="langToggle" aria-label="Toggle Bengali or English">বাংলা</button>
+        <button type="button" class="btn btn-secondary btn-icon" id="themeToggle" aria-label="Toggle Light or Dark Theme">☀️ Light</button>
+        <a class="btn btn-primary" href="#download">Download</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-badge" data-i18n="badge">Windows 10/11 (64-bit) • Offline AES-256-GCM Encrypted • v1.0.0</span>
+          <h1 data-i18n="heroTitle">Auto-Fill <span class="gradient-text">TeleTalk, Bank &amp; Career</span> Forms in Seconds</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Stop re-typing long application forms repeatedly. Universal Job Autofiller imports your PDF CV or Applicant Copy, checks circular age &amp; degree eligibility, and fills TeleTalk, Bangladesh Bank, Private Bank, BDJobs, Google Forms, and offline PDFs safely before you review and submit.
+          </p>
+          <p class="hero-bn">
+            টেলিটক সরকারি চাকরি (*.teletalk.com.bd), বাংলাদেশ ব্যাংক (CV ID ও ব্যাংক পছন্দক্রম), বেসরকারি ব্যাংক (DBBL, IBBL, Pubali, BRAC Taleo), BDJobs, Google Forms এবং অফলাইন PDF ফরম পূরণের আধুনিক উইন্ডোজ ডেস্কটপ সফটওয়্যার।
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#download" data-i18n="heroBtnDownload">Download for Windows (Google Drive)</a>
+            <a class="btn btn-secondary" href="#workflow" data-i18n="heroBtnGuide">How It Works</a>
+          </div>
+
+          <div class="trust-row">
+            <span>🔒 AES-256-GCM Local Encryption</span>
+            <span>🛡️ Stop-Before-Submit Policy</span>
+            <span>🧠 Optional Local Ollama Offline AI</span>
+            <span>📄 বাংলা + English PDF Support</span>
+          </div>
+        </div>
+
+        <aside class="app-preview" aria-label="Universal Job Autofiller Preview">
+          <div class="preview-topbar">
+            <div class="dots">
+              <i style="background:#ef4444"></i>
+              <i style="background:#f59e0b"></i>
+              <i style="background:#10b981"></i>
+            </div>
+            <span>UJA v1.0.0 — Mapping &amp; Safety Gate</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-stat-grid">
+              <div class="p-stat">
+                <small>Portal Engine</small>
+                <strong>TeleTalk + BB + ATS</strong>
+              </div>
+              <div class="p-stat">
+                <small>Circular Check</small>
+                <strong>28y 4m 12d (Eligible)</strong>
+              </div>
+            </div>
+            <div class="preview-list">
+              <div class="p-item"><span>Applicant's Name / Father / Mother</span><span class="tag-safe">SAFE AUTO</span></div>
+              <div class="p-item"><span>ASP.NET Cascade: Division → District → Upazila</span><span class="tag-safe">AJAX WAIT</span></div>
+              <div class="p-item"><span>SSC / HSC / Graduation / Masters Rows</span><span class="tag-safe">SAFE AUTO</span></div>
+              <div class="p-item"><span>BB CV ID &amp; Bank Preference Order</span><span class="tag-safe">MEMORY SYNC</span></div>
+              <div class="p-item"><span>Photo (300×300), Signature &amp; CAPTCHA</span><span class="tag-manual">MANUAL USER GATE</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Supported Portals -->
+    <section class="section section-alt" id="portals">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Multi-Portal Automation</span>
+          <h2 data-i18n="portalsTitle">Supported Job Portals &amp; Offline Forms</h2>
+          <p>Switch cleanly between strict TeleTalk mode and Universal Job Portal mode without compromising form safety.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter supported portals">
+          <button type="button" class="filter-btn active" data-filter="all">All Portals (8+)</button>
+          <button type="button" class="filter-btn" data-filter="govt">Govt / TeleTalk</button>
+          <button type="button" class="filter-btn" data-filter="bank">Banks &amp; BSCS</button>
+          <button type="button" class="filter-btn" data-filter="ats">BDJobs / Global ATS</button>
+          <button type="button" class="filter-btn" data-filter="pdf">Offline PDF Forms</button>
+        </div>
+
+        <div class="portal-grid">
+          <article class="portal-card" data-category="govt">
+            <div class="portal-top"><h3>All TeleTalk Govt Portals</h3><span class="tag-safe">Dedicated</span></div>
+            <span class="portal-host">*.teletalk.com.bd</span>
+            <p>BPSC (BCS / Non-Cadre), NTRCA, DPE, Ministries &amp; AllJobs with automatic AJAX District/Upazila cascades and quota rules.</p>
+          </article>
+
+          <article class="portal-card" data-category="bank">
+            <div class="portal-top"><h3>Bangladesh Bank &amp; Combined Banks</h3><span class="tag-safe">ASP.NET Ready</span></div>
+            <span class="portal-host">erecruitment.bb.org.bd</span>
+            <p>Handles ASP.NET UpdatePanel postbacks before text injection, resolves CV ID &amp; Bank Preference templates, and keeps Photo/Signature manual.</p>
+          </article>
+
+          <article class="portal-card" data-category="bank">
+            <div class="portal-top"><h3>Dutch-Bangla, IBBL &amp; Pubali Bank</h3><span class="tag-safe">Bank Adapters</span></div>
+            <span class="portal-host">dutchbanglabank.com • islamibankbd.com • pubalibangla.com</span>
+            <p>Safe cascading select ordering, salary/reference alias mapping, and Tracking/Applicant ID detection on confirmation pages.</p>
+          </article>
+
+          <article class="portal-card" data-category="bank">
+            <div class="portal-top"><h3>BRAC Bank &amp; Oracle Taleo ATS</h3><span class="tag-safe">CDP + AXTree</span></div>
+            <span class="portal-host">bracbank.taleo.net</span>
+            <p>Chrome CDP persistent session attach + Accessibility Tree (AXTree) field discovery for dynamic enterprise career tables.</p>
+          </article>
+
+          <article class="portal-card" data-category="ats">
+            <div class="portal-top"><h3>BDJobs &amp; EBL Career Portals</h3><span class="tag-safe">BDJobs Mode</span></div>
+            <span class="portal-host">jobs.bdjobs.com • ebl.bdjobs.com</span>
+            <p>Attach your logged-in Chrome CDP profile cleanly, auto-fill personal, education &amp; salary inputs, and save 30-day encrypted form drafts.</p>
+          </article>
+
+          <article class="portal-card" data-category="ats">
+            <div class="portal-top"><h3>Google Forms, Workday &amp; Greenhouse</h3><span class="tag-safe">Shadow DOM</span></div>
+            <span class="portal-host">docs.google.com/forms • myworkdayjobs.com • greenhouse.io</span>
+            <p>React/Vue prototype setters, open Shadow DOM + same-origin iframe piercing, and 3-tier Self-Healing locators.</p>
+          </article>
+
+          <article class="portal-card" data-category="pdf">
+            <div class="portal-top"><h3>Offline AcroForm &amp; Flat PDFs</h3><span class="tag-safe">বাংলা + EN</span></div>
+            <span class="portal-host">Local PyMuPDF Engine</span>
+            <p>Inspect fillable PDF widgets or stamp custom coordinate overlays onto flat PDFs offline with embedded Noto Sans Bengali typography.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Complete Feature Suite</span>
+          <h2 data-i18n="featuresTitle">Built for Real Job Applicants in Bangladesh &amp; Beyond</h2>
+          <p>Every workflow is engineered for speed, accuracy, and total local privacy — zero external profile uploads.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="f-icon">📄</div>
+            <h3>One-Click PDF Profile &amp; CV Import</h3>
+            <p>Drop a previous TeleTalk Applicant Copy PDF or standard Resume/CV. Dual-engine PDF text + Bengali/English OCR extracts all fields for review and encrypted storage.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">📅</div>
+            <h3>Circular Eligibility &amp; Age Calculator</h3>
+            <p>Load a circular PDF or paste Bengali/English notice text to verify exact cutoff age (years, months, days), quota limits, deadline, fee, and degree eligibility before applying.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🔌</div>
+            <h3>1-Click Chrome CDP Launcher (Chrome 136+)</h3>
+            <p>Launches Chrome/Edge with an isolated persistent profile on port 9222 so your Bangladesh Bank CV ID, BDJobs, and Taleo sessions stay logged in safely across runs.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🎯</div>
+            <h3>Click-to-Bind &amp; Answer Memory</h3>
+            <p>Teach new portal fields in one click, sync manual browser edits back into your profile, and auto-reuse multi-value Q&amp;A answers and Bank Preference presets.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🩺</div>
+            <h3>Pre-Submit Audit &amp; 30-Day Drafts</h3>
+            <p>Run a live DOM audit checking missing required inputs and age/chronology consistency, save encrypted per-URL drafts for 30 days, and track Applicant Copy PDFs.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="f-icon">🧠</div>
+            <h3>Zero-PII Gemini or 100% Offline Ollama</h3>
+            <p>Deterministic matching handles 90%+ fields offline. Optionally connect Zero-PII Gemini (labels only, zero personal values sent) or local Ollama for full air-gapped privacy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section class="section section-alt" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">4-Step Workflow</span>
+          <h2 data-i18n="stepsTitle">From PDF Import to Ready-to-Submit in 4 Steps</h2>
+          <p>Simple enough for daily computer centers and individual applicants alike.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Import or Create Profile</h3>
+            <p>Drop an old TeleTalk Applicant Copy PDF or CV under <strong>PDF Profile Import</strong>, verify extracted fields, and save to your AES-256-GCM encrypted vault.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Check Circular Eligibility</h3>
+            <p>Open <strong>Check Circular</strong> in Form Autofill to inspect deadline, fee, and exact cutoff age against your profile before spending time or money.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Open Portal or Chrome CDP</h3>
+            <p>Pick <strong>TeleTalk Only</strong> or <strong>Universal Job Portal</strong> mode, click <strong>Launch Chrome (CDP)</strong> if login is needed, and open the target form page.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3>Preview, Fill &amp; Manual Review</h3>
+            <p>Approve SAFE/REVIEW fields in Mapping Preview, let UJA populate inputs cleanly, then manually upload Photo/Signature, enter CAPTCHA, and submit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety -->
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Privacy &amp; Safety Architecture</span>
+          <h2>Strict Stop-Before-Submit &amp; Local Encryption</h2>
+          <p>Your NID, personal records, and final application submission always stay under your direct control.</p>
+        </div>
+
+        <div class="safety-box">
+          <div class="safety-item">
+            <h4>✋ Manual Photo, Signature &amp; CAPTCHA</h4>
+            <p>Photo, Signature, file uploads, Declarations, CAPTCHAs, and Submit buttons are never auto-triggered or bypassed—preventing wrong-file mistakes.</p>
+          </div>
+          <div class="safety-item">
+            <h4>⏸️ Auto-Pause on Login Gates</h4>
+            <p>When a portal presents a login screen or anti-bot verification, UJA pauses immediately so you can authenticate manually inside the browser.</p>
+          </div>
+          <div class="safety-item">
+            <h4>🔐 AES-256-GCM + Windows Keyring</h4>
+            <p>SQLite records, Document Vault files, encrypted `.ujab` backups, and saved drafts are protected locally with authenticated encryption.</p>
+          </div>
+          <div class="safety-item">
+            <h4>🕶️ Zero-PII Outbound Guard</h4>
+            <p>Even if optional Gemini cloud mapping is enabled, only anonymous field labels are transmitted—your name, NID, phone, and DOB never leave your PC.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Windows 10 / Windows 11 (64-bit)</span>
+          <h2 data-i18n="downloadTitle">Download Universal Job Autofiller v1.0.0</h2>
+          <p>Self-contained release with bundled Chromium browser and Bengali + English OCR runtime. Verify integrity anytime using the official SHA-256 checksums below.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-card featured">
+            <div>
+              <span class="tag-safe">RECOMMENDED • SETUP INSTALLER</span>
+              <h3 style="margin:12px 0 6px;">Windows Setup Installer (.exe)</h3>
+              <p style="margin:0 0 12px; color:var(--text-muted); font-size:0.9rem;">
+                Installs Start Menu &amp; Desktop shortcuts, preserves user profiles across updates, and bundles Tesseract OCR + Playwright Chromium.
+              </p>
+              <div class="dl-meta">
+                <span>File: <strong>UniversalJobAutofiller_v1.0.0_RC3_Setup.exe</strong></span>
+                <span>Size: <strong>469.47 MB</strong></span>
+              </div>
+              <div class="checksum-box" style="margin-top:12px;">
+                <div><strong>SHA-256:</strong> b5700894855d4d21e78e1b55d2197a9bedd74dcc3d78e0437815b1f8ecfbfaf4</div>
+                <div class="copy-row">
+                  <span>Verify after downloading from Google Drive</span>
+                  <button type="button" class="copy-btn" data-copy="b5700894855d4d21e78e1b55d2197a9bedd74dcc3d78e0437815b1f8ecfbfaf4">Copy SHA-256</button>
+                </div>
+              </div>
+            </div>
+            <a id="btnDownloadInstaller" class="btn btn-primary" href="#download">⬇ Download Installer (Google Drive)</a>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <span class="tag-manual">PORTABLE • NO INSTALL REQUIRED</span>
+              <h3 style="margin:12px 0 6px;">Windows Portable Edition (.zip)</h3>
+              <p style="margin:0 0 12px; color:var(--text-muted); font-size:0.9rem;">
+                Extract anywhere (USB drive or custom folder) and run <code>UniversalJobAutofiller.exe</code>. Stores all data locally inside <code>./data/</code> without touching <code>%APPDATA%</code>.
+              </p>
+              <div class="dl-meta">
+                <span>File: <strong>UniversalJobAutofiller_v1.0.0_RC3_Portable.zip</strong></span>
+                <span>Size: <strong>691.8 MB</strong></span>
+              </div>
+              <div class="checksum-box" style="margin-top:12px;">
+                <div><strong>SHA-256:</strong> a9bb00b6d405bfcf040b38ec368d40b8e0655b8e338af8bdb7c1d1d0fa881a55</div>
+                <div class="copy-row">
+                  <span>Verify after downloading from Google Drive</span>
+                  <button type="button" class="copy-btn" data-copy="a9bb00b6d405bfcf040b38ec368d40b8e0655b8e338af8bdb7c1d1d0fa881a55">Copy SHA-256</button>
+                </div>
+              </div>
+            </div>
+            <a id="btnDownloadPortable" class="btn btn-secondary" href="#download">⬇ Download Portable ZIP (Google Drive)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Help &amp; Answers</span>
+          <h2 data-i18n="faqTitle">Frequently Asked Questions (FAQ)</h2>
+          <p>Answers in English &amp; বাংলা for quick setup and troubleshooting.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>1. Which portals work with Universal Job Autofiller? (কোন কোন পোর্টালে কাজ করে?)</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              All Bangladesh TeleTalk portals (<code>*.teletalk.com.bd</code> — BPSC, NTRCA, DPE, Ministries), Bangladesh Bank (<code>erecruitment.bb.org.bd</code>), DBBL, Islami Bank, Pubali Bank, BRAC Bank (Taleo), BDJobs, Google Forms, Workday/Greenhouse ATS, plus offline fillable AcroForm &amp; Flat PDFs.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>2. How do I autofill Bangladesh Bank CV ID and Bank Preferences?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Save <code>cv_id</code> and <code>bank_preference</code> inside your Profile's Custom Fields or in <strong>Answer Memory</strong>. When you open Bangladesh Bank or BSCS combined bank portals in Universal Mode, UJA waits for ASP.NET UpdatePanel cascades first and maps your CV ID and preferences cleanly.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>3. Why should I use the 1-Click Chrome CDP Launcher?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Portals like BDJobs, Google Forms, Bangladesh Bank, or BRAC Taleo often require signing in first. Clicking <strong>Launch Chrome (CDP)</strong> opens Chrome/Edge with an isolated persistent profile (<code>chrome_cdp_profile</code>, compliant with Chrome 136+) so your login sessions remain saved without modifying your everyday Chrome profile.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>4. Does UJA auto-upload Photos/Signatures or auto-submit forms?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              No. By policy, Photo, Signature, CAPTCHAs, Declarations, and Submit buttons are strictly skipped (<strong>Manual User Gate</strong>) so you personally verify every detail before submission.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>5. Can it work completely offline without internet or paid AI keys? (অফলাইনে চলবে?)</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Yes! Profile creation, AES-256-GCM encryption, PDF CV import (Tesseract Bengali + English OCR), Circular Age &amp; Eligibility Checking, Offline PDF Form Filling, and Local Ollama AI all work 100% offline. Internet is only needed when opening live job websites.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Universal Job Autofiller (UJA)</strong> v1.0.0 &bull; Developed by <a href="https://himadri-portfolio.github.io" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">Himadri Biswas</a><br />
+        <small>Independent productivity tool — not affiliated with TeleTalk Bangladesh Ltd., Bangladesh Bank, or any government entity.</small>
+      </div>
+      <div class="footer-links">
+        <a href="#portals">Portals</a>
+        <a href="#features">Features</a>
+        <a href="#safety">Privacy &amp; Safety</a>
+        <a href="#download">Download</a>
+        <a href="tel:+8809696196566">Support: +880 9696 196566</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="ujaToast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
