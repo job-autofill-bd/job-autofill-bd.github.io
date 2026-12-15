@@ -7,7 +7,7 @@
  */
 
 const UJA_DOWNLOAD_CONFIG = {
-  installerUrl: "", // e.g. "https://drive.google.com/file/d/YOUR_INSTALLER_ID/view?usp=sharing"
+  installerUrl: "https://drive.google.com/file/d/1wRJF6GFSB4QO_WZNCIfENmhchub3WmMl/view?usp=sharing",
   portableUrl: "",  // e.g. "https://drive.google.com/file/d/YOUR_PORTABLE_ZIP_ID/view?usp=sharing"
   version: "v1.0.0 (RC3)",
 };
